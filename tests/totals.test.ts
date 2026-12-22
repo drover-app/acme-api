@@ -19,6 +19,10 @@ describe("invoiceTotal", () => {
     expect(invoiceTotal([{ qty: 1, price: 0.1 }, { qty: 1, price: 0.2 }], 0)).toBe(0.3);
   });
 
+  it("never goes below zero when a credit is larger than the lines", () => {
+    expect(invoiceTotal([{ qty: 1, price: 10 }, { qty: 1, price: -15 }], 0.2)).toBe(0);
+  });
+
   it("is zero for no lines", () => {
     expect(invoiceTotal([], 0.23)).toBe(0);
   });
